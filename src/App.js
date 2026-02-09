@@ -2,13 +2,30 @@
 // import './App.css';
 import React from 'react'; // この行を追加
 
-function App() {
+
+const App = () => {
+  const profiles = [
+    { name: "Nobita", age: 12},
+    { name: "Shizuka", age: 13},
+    { name: "NoName" }
+  ]
   return (
-    <React.Fragment>
-      <label htmlFor="bar">bar</label>
-      <input type="text" onClick={() => {console.log("I am clicked!")}} />
-    </React.Fragment>
-  );
+    <div>
+      {
+        profiles.map((profile, index) => {
+          return <User name={profile.name} age={profile.age} key={index} />
+        })
+      }
+    </div>
+  )
+}
+
+const User = (props) => {
+  return <div>Hi, I am {props.name}, and {props.age} years old!</div>
+}
+
+User.defaultProps = {
+  age: 1
 }
 
 export default App;
