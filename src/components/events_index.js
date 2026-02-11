@@ -2,6 +2,7 @@
 // import './App.css';
 import React, { Component, Fragment } from 'react'; // この行を追加
 import { connect } from 'react-redux'
+import { Link } from 'react-router-dom';
 import _ from 'lodash'
 
 import { readEvents } from '../actions';
@@ -24,19 +25,23 @@ class EventsIndex extends Component {
 
   render() {
    return (
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Body</th>
-        </tr>
-      </thead>
+    <React.Fragment>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Body</th>
+          </tr>
+        </thead>
 
-      <tbody>
-        {this.renderEvents()}
-      </tbody>
-    </table>
+        <tbody>
+          {this.renderEvents()}
+        </tbody>
+      </table>
+
+      <Link to="/events/new">New Events</Link>
+    </React.Fragment>
    )
   }
 }
