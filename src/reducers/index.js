@@ -1,4 +1,6 @@
-import { combineReducers  } from "redux"
-import count from "./count"
+import { combineReducers } from 'redux'
+// events.js をevents という名前で定義する
+import events from './events'
 
-export default combineReducers({ count })
+// eventsの定義
+export default combineReducers({ events })
